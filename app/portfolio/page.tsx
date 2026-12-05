@@ -1,26 +1,91 @@
 import HelixRibbonHero, { type HelixProject } from "@/components/ui/helix-ribbon-hero";
+import { Poppins } from "next/font/google";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+});
 
 const projects: HelixProject[] = [
-  { src: "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1200&q=85", title: "Lirante — Food Delivery" },
-  { src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85", title: "Sugee — Loan Management" },
-  { src: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85", title: "Cinetrade — Digital Media" },
-  { src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85", title: "Sharpsell — Product Design" },
-  { src: "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=85", title: "Brand Identity" },
-  { src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85", title: "Digital Experiences" },
-  { src: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1200&q=85", title: "Interface Explorations" },
-  { src: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85", title: "Visual Identity System" },
-  { src: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85", title: "Campaign Design" },
-  { src: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=85", title: "Editorial Design" },
-  { src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=85", title: "Motion Studies" },
-  { src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85", title: "Web Design" },
+  {
+    src: "/projects/acelabs/radiant-ritual.jpg",
+    title: "Acelabs — Skincare Campaign",
+    href: "/portfolio/acelabs",
+  },
+  {
+    src: "/projects/autohangar/gallery/media-01.jpg",
+    title: "AutoHangar Service — Automotive Campaign",
+    href: "/portfolio/autohangar",
+  },
+  {
+    src: "/projects/benzac/cover.svg",
+    title: "Benzac — Campaign Films",
+    href: "/portfolio/benzac",
+  },
+  {
+    src: "/projects/bharat-vedica/gallery/image-02.jpg",
+    title: "Bharat Vedica — A2 Gir Cow Ghee",
+    href: "/portfolio/bharat-vedica",
+  },
+  {
+    src: "/projects/bharti-jewellers/gallery/image-02.jpg",
+    title: "Bharti Jewellers — Jewellery Campaigns",
+    href: "/portfolio/bharti-jewellers",
+  },
+  {
+    src: "/projects/biluma/gallery/logo.jpg",
+    title: "Biluma — Campaign Films",
+    href: "/portfolio/biluma",
+  },
+  {
+    src: "/projects/olivia/gallery/image-01.jpg",
+    title: "Olivia Beauty — Cosmetics Campaigns",
+    href: "/portfolio/olivia",
+  },
+  {
+    src: "/projects/viopatch/gallery/image-09.jpg",
+    title: "Viopatch — Pain Relief Campaigns",
+    href: "/portfolio/viopatch",
+  },
+  {
+    src: "/projects/7-aces/gallery/image-01.jpg",
+    title: "7 Aces — Pune Badminton League Campaign",
+    href: "/portfolio/7-aces",
+  },
+  {
+    src: "/projects/connplex/gallery/image-01.jpg",
+    title: "Connplex — Cinema Brand Campaigns",
+    href: "/portfolio/connplex",
+  },
+  {
+    src: "/projects/earthy-staples/gallery/image-01.jpg",
+    title: "Earthy Staples — Food Campaigns",
+    href: "/portfolio/earthy-staples",
+  },
+  {
+    src: "/projects/great-white/gallery/image-02.jpg",
+    title: "GreatWhite — Brand & Sports Campaigns",
+    href: "/portfolio/great-white",
+  },
+  {
+    src: "/projects/khelo-fantasy/gallery/image-01.jpg",
+    title: "Khelo Fantasy Live — Fantasy Sports Campaign",
+    href: "/portfolio/khelo-fantasy",
+  },
+  {
+    src: "/projects/just-in-time/c1/justintime.watches_1642601239_2754661308071057208_2535601422.jpg",
+    title: "Just In Time — Watch Campaigns",
+    href: "/portfolio/just-in-time",
+  },
 ];
 
 export default function PortfolioPage() {
   return (
-    <main className="w-full">
+    <main className={`w-full ${poppins.variable} font-[family-name:var(--font-poppins)]`}>
       <HelixRibbonHero
-        greeting="Hey, I’m"
-        name="Harshad Nimble"
+        greeting="Selected"
+        name="Work"
         portrait="/harshad.png"
         portraitAlt="Harshad Nimble, visual designer"
         projects={projects}
@@ -32,11 +97,14 @@ export default function PortfolioPage() {
           { label: "Contact", href: "/#connect" },
         ]}
         cta={{ label: "Let’s talk", href: "/#connect" }}
-        count="( 12 selected projects )"
-        bio="Harshad Nimble is a visual designer creating brand systems, digital products, and motion with clarity and character."
+        count="( 14 selected projects )"
+        bio="Brand and campaign work across beauty, automotive, food, sport, healthcare, entertainment, and jewellery."
         scrollHint="Scroll to explore"
         background="#111210"
         foreground="#f6f6ef"
+        fontHref={null}
+        fontSans="var(--font-poppins)"
+        fontDisplay="var(--font-poppins)"
       />
     </main>
   );

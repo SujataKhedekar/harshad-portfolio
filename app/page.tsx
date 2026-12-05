@@ -23,7 +23,7 @@ export default function Home() {
             { label: "Contact", href: "/#portfolio-contact" },
           ],
         }}
-        navCta={{ label: "Let’s talk", href: "mailto:a_crea36@gmail.com" }}
+        navCta={{ label: "Let’s talk", href: "mailto:harshadnimble@gmail.com" }}
         navStatus={{ label: "Available", detail: "For select projects" }}
         name={{ first: "Harshad", last: "Nimble" }}
         intro={{

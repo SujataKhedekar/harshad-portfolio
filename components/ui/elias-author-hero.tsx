@@ -1921,6 +1921,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   align-items: center;
   row-gap: 6px;
   padding-block: 14px 6px;
+  /* declared directly, not left to inherit, so the navbar always renders in the
+     block's own font regardless of what a parent happens to set */
+  font-family: var(--font-ea-sans);
+}
+
+.ea-nav,
+.ea-nav * {
+  font-family: inherit;
 }
 
 .ea-nav-logo {

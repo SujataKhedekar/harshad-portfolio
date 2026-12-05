@@ -7,7 +7,7 @@ export default function Connect() {
           Have an Awesome Project<br />Idea? <span className="text-lime">Let&apos;s Discuss</span>
         </h2>
 
-        <form action="mailto:a_crea36@gmail.com" method="post" encType="text/plain" className="mx-auto mt-5 flex max-w-[450px] items-center gap-2 rounded-full border border-white/60 p-1.5 pl-2">
+        <form action="mailto:harshadnimble@gmail.com" method="post" encType="text/plain" className="mx-auto mt-5 flex max-w-[450px] items-center gap-2 rounded-full border border-white/60 p-1.5 pl-2">
           <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sm text-lime">✉</span>
           <label className="sr-only" htmlFor="project-email">Enter your email address</label>
           <input id="project-email" name="email" type="email" required placeholder="Enter Email Address" className="min-w-0 flex-1 bg-transparent px-1 text-left text-xs text-white outline-none placeholder:text-white/80 sm:text-sm" />

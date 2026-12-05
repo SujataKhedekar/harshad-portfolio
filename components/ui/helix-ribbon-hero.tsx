@@ -20,6 +20,8 @@ export type HelixProject = {
   src: string
   /** Caption under the card in the closing grid. */
   title: string
+  /** Optional destination opened when the settled project card is activated. */
+  href?: string
 }
 
 export interface HelixRibbonHeroProps {
@@ -33,7 +35,7 @@ export interface HelixRibbonHeroProps {
   name?: string
   portrait?: string
   portraitAlt?: string
-  /** Up to twelve ride the ribbon; the first six fill the closing grid. */
+  /** Up to sixteen ride the ribbon and appear in the closing grid. */
   projects?: HelixProject[]
   brand?: string
   links?: { label: string; href: string }[]
@@ -49,6 +51,10 @@ export interface HelixRibbonHeroProps {
   autoPlay?: boolean
   /** Google Fonts stylesheet, or null to bring your own Anton and Inter Tight. */
   fontHref?: string | null
+  /** Overrides the body/UI font (default Inter Tight). */
+  fontSans?: string
+  /** Overrides the display/headline font (default Anton). */
+  fontDisplay?: string
   className?: string
 }
 
@@ -74,7 +80,7 @@ const DEFAULT_LINKS = [
   { label: "Home", href: "#" },
   { label: "Services", href: "#" },
   { label: "About", href: "#" },
-  { label: "Contact", href: "mailto:kedhareswer.12110626@gmail.com" },
+  { label: "Contact", href: "mailto:harshadnimble@gmail.com" },
 ]
 
 // #region motion
@@ -138,12 +144,12 @@ export function autoProgress(ms: number) {
 const CSS = [
   ".hrh-root{position:relative;width:100%;isolation:isolate}",
   ".hrh-root img{max-width:none;display:block}",
-  ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif}",
+  ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:var(--hrh-font-sans,'Inter Tight'),ui-sans-serif,system-ui,sans-serif}",
   ".hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}",
   ".hrh-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}",
-  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
+  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--hrh-font-display,Anton),Impact,'Arial Narrow',sans-serif;font-weight:900;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
   ".hrh-ch{display:inline-block}",
   ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:#1c1c1c}",
   ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
@@ -161,9 +167,11 @@ const CSS = [
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
-  ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
-  ".hrh-card-img{position:relative;overflow:hidden;background:#eee}",
-  ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
+  ".hrh-card{position:absolute;left:0;top:0;opacity:0;pointer-events:none;color:inherit;text-decoration:none}",
+  ".hrh-card-img{position:relative;overflow:hidden;background:#eee;border-radius:clamp(10px,1.4vw,18px);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 16px 30px -18px rgba(0,0,0,.6)}",
+  ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.75,.2,1),filter .5s ease}",
+  ".hrh-card[href]:hover .hrh-card-img img{transform:scale(1.07)}",
+  ".hrh-card[href]:hover .hrh-card-img{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 22px 38px -16px rgba(0,0,0,.65)}",
   ".hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}",
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
@@ -188,7 +196,7 @@ export default function HelixRibbonHero({
   projects = DEFAULT_PROJECTS,
   brand = "Kedhareswer",
   links = DEFAULT_LINKS,
-  cta = { label: "Book a call", href: "mailto:kedhareswer.12110626@gmail.com" },
+  cta = { label: "Book a call", href: "mailto:harshadnimble@gmail.com" },
   count = "( 12 projects )",
   bio = "Kedhareswer is a designer and front-end developer making interfaces, identities and motion for Client 1, Client 2 and Client 3.",
   scrollHint = "Scroll down",
@@ -196,6 +204,8 @@ export default function HelixRibbonHero({
   foreground = "#f7f3ee",
   autoPlay = false,
   fontHref = FONT_HREF,
+  fontSans,
+  fontDisplay,
   className,
 }: HelixRibbonHeroProps) {
   const rootRef = React.useRef(null as HTMLElement | null)
@@ -209,10 +219,9 @@ export default function HelixRibbonHero({
   const countRef = React.useRef(null as HTMLDivElement | null)
   const footRef = React.useRef(null as HTMLDivElement | null)
   const gridRef = React.useRef(null as HTMLDivElement | null)
-  // The ribbon's lower end leaves the screen last, while the grid lands, so
-  // the grid's six sit at its upper end and are gone before their tiles arrive.
-  const ribbon = projects.slice(0, 12).reverse()
-  const tiles = projects.slice(0, 6)
+  // The ribbon leaves as the selected project cards arrive in the closing grid.
+  const ribbon = projects.slice(0, 16).reverse()
+  const tiles = projects.slice(0, 16)
   const [ready, setReady] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
 
@@ -224,7 +233,9 @@ export default function HelixRibbonHero({
     const go = () => live && setReady(true)
     const fonts = typeof document !== "undefined" ? document.fonts : undefined
     const t = window.setTimeout(go, 2500)
-    if (fonts) {
+    // custom font overrides are plain CSS (e.g. a var()), not a loadable
+    // font shorthand, so only probe-load when still on the built-in faces
+    if (fonts && !fontDisplay && !fontSans) {
       Promise.all([fonts.load("400 100px Anton"), fonts.load("700 13px 'Inter Tight'")])
         .catch(() => undefined)
         .then(go)
@@ -249,7 +260,7 @@ export default function HelixRibbonHero({
     const grid = gridRef.current
     if (!ready || !root || !stage || !view || !group || !screw || !l1 || !l2 || !port || !countEl || !foot || !grid) return
     const slices = Array.from(screw.children) as HTMLDivElement[]
-    const cards = Array.from(grid.children) as HTMLDivElement[]
+    const cards = Array.from(grid.children) as HTMLElement[]
     const n = ribbon.length
     const S = HELIX.slices
 
@@ -349,7 +360,7 @@ export default function HelixRibbonHero({
       }
 
       // grid
-      const cols = mobile ? 2 : 3
+      const cols = mobile ? (tiles.length > 8 ? 3 : 2) : tiles.length > 6 ? 4 : 3
       const gx = mobile ? 12 : Math.round(g * 0.9)
       const gy = mobile ? 22 : Math.round(g * 1.2)
       const navH = (stage.querySelector(".hrh-nav") as HTMLElement).offsetHeight
@@ -441,12 +452,15 @@ export default function HelixRibbonHero({
         const el = cards[i]
         const slot = L.slot[i]
         const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i)
+        el.style.pointerEvents = el.hasAttribute("href") && t >= 0.98 ? "auto" : "none"
         if (t <= 0) {
           el.style.opacity = "0"
           continue
         }
         const img = el.firstElementChild as HTMLElement
         const cap = el.lastElementChild as HTMLElement
+        // a gentle alternating tilt once landed, for a scrapbook feel
+        const tilt = ((i * 7) % 5) - 2
         if (calm) {
           el.style.opacity = String(t)
           el.style.transform = "translate(" + px(slot.x) + "," + px(baseY + slot.y) + ")"
@@ -479,7 +493,8 @@ export default function HelixRibbonHero({
         el.style.width = px(w)
         el.style.opacity = String(Math.min(1, t * 3))
         img.style.filter = k > 0.01 ? "blur(" + (k * 7).toFixed(2) + "px)" : ""
-        el.style.transform = "translate(" + px(x) + "," + px(y) + ") perspective(" + px(L.persp) + ") rotateX(" + (k * 16).toFixed(2) + "deg)"
+        el.style.transform =
+          "translate(" + px(x) + "," + px(y) + ") perspective(" + px(L.persp) + ") rotateX(" + (k * 16).toFixed(2) + "deg) rotateZ(" + (tilt * t).toFixed(2) + "deg)"
         cap.style.opacity = String(seg(t, 0.8, 1))
       }
     }
@@ -569,7 +584,13 @@ export default function HelixRibbonHero({
     <section
       ref={rootRef}
       className={"hrh-root" + (className ? " " + className : "")}
-      style={{ height: "calc(" + height + " * " + (screens + 1) + ")", ["--hrh-bg" as string]: background, ["--hrh-fg" as string]: foreground }}
+      style={{
+        height: "calc(" + height + " * " + (screens + 1) + ")",
+        ["--hrh-bg" as string]: background,
+        ["--hrh-fg" as string]: foreground,
+        ...(fontSans ? { ["--hrh-font-sans" as string]: fontSans } : null),
+        ...(fontDisplay ? { ["--hrh-font-display" as string]: fontDisplay } : null),
+      }}
       aria-label={greeting + " " + name}
     >
       {fontHref && <link rel="stylesheet" href={fontHref} />}
@@ -609,7 +630,14 @@ export default function HelixRibbonHero({
 
         <div ref={gridRef} className="hrh-grid">
           {tiles.map((pr, i) => (
-            <div key={i} className="hrh-card">
+            <a
+              key={i}
+              className="hrh-card"
+              href={pr.href}
+              target={pr.href ? "_blank" : undefined}
+              rel={pr.href ? "noreferrer" : undefined}
+              aria-label={pr.href ? `Open ${pr.title} project in a new tab` : undefined}
+            >
               <div className="hrh-card-img">
                 <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
               </div>
@@ -619,7 +647,7 @@ export default function HelixRibbonHero({
                   {i + 1}/{tiles.length}
                 </span>
               </div>
-            </div>
+            </a>
           ))}
         </div>
 

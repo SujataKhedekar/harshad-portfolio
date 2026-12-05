@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   AnimatePresence,
   domAnimation,
@@ -13,15 +14,78 @@ import {
   useTransform,
 } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Rocket, Sparkles, Zap } from "lucide-react";
+import { PortfolioGallery } from "@/components/ui/portfolio-gallery";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const GRADIENT = "from-[#F16B0D] to-[#E61416]";
 
-const projects = [
-  { name: "Lirante", type: "Food delivery  •  Product design", color: "from-[#f7b898] via-[#f6d6bd] to-[#e6a27c]", mark: "L", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1800&q=85", headline: "Good food, good mood", description: "A fresh food delivery experience, designed to make every choice feel simple and inviting." },
-  { name: "Sugee", type: "Fintech  •  Dashboard", color: "from-[#0a8b68] via-[#52b798] to-[#d0e4c5]", mark: "sugee", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=85", headline: "Finance for every field", description: "A clear loan management platform built to support rural businesses and the teams behind them." },
-  { name: "Cinetrade", type: "Digital media  •  UI/UX", color: "from-[#f5bd24] via-[#f2d977] to-[#fbefbb]", mark: "C", image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85", headline: "A new way to invest in media", description: "A digital product that makes discovering and investing in entertainment feel more approachable." },
-  { name: "Sharpsell.ai", type: "Product design  •  Visual systems", color: "from-[#202e56] via-[#54719c] to-[#c0cad8]", mark: "S", image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1800&q=85", headline: "Sales, made simpler", description: "A connected product experience that helps teams bring their sales stories to life." },
+const experience = [
+  {
+    company: "Sharpsell.ai",
+    title: "Lead Motion Graphic Designer",
+    location: "Andheri",
+    period: "2026 – Present",
+    description:
+      "Led motion graphics, promotional videos, and digital creatives at SharpSell, ensuring brand consistency and delivering impactful visual content for AI-powered sales solutions.",
+  },
+  {
+    company: "Filter Coffee Co.",
+    title: "Senior Motion Graphic Designer",
+    location: "Lower Parel",
+    period: "2025 – 2026",
+    description:
+      "Designed engaging motion visuals for social media, ads, and product launches, increasing audience engagement and brand visibility.",
+  },
+  {
+    company: "Logicloop & Realtte",
+    title: "Senior Motion Graphic Designer",
+    location: "Andheri",
+    period: "2022 – 2023 / 2024 – 2025",
+    description:
+      "Adept at translating concepts into captivating visual narratives through advanced animation and design techniques.",
+  },
+  {
+    company: "Primarc Peacan",
+    title: "Senior Motion Graphic Designer",
+    location: "Andheri",
+    period: "2023 – 2024",
+    description:
+      "Creating visually compelling and dynamic animated elements, such as logos, text, and illustrations, to enhance storytelling and convey information in videos.",
+  },
+  {
+    company: "Webshakers",
+    title: "Senior Graphic Designer",
+    location: "Malad",
+    period: "2021 – 2022",
+    description:
+      "Proficient in design software, adept at collaborating with teams, and dedicated to delivering impactful designs that align with brand identity.",
+  },
+  {
+    company: "Cyringe Media",
+    title: "Associate Graphic Designer",
+    location: "Malad",
+    period: "2020 – 2021",
+    description:
+      "Entry-level Associate Graphic Designer with a passion for visual communication and a foundation in design principles.",
+  },
+  {
+    company: "ED Marketing",
+    title: "Graphic Designer",
+    location: "Mira Road",
+    period: "2018 – 2020",
+    description:
+      "Versatile Graphic Designer with a strong aesthetic sense and proficiency in industry-standard design tools.",
+  },
+];
+
+const ROLE_COLORS = [
+  "from-[#f7b898] via-[#f6d6bd] to-[#e6a27c]",
+  "from-[#0a8b68] via-[#52b798] to-[#d0e4c5]",
+  "from-[#f5bd24] via-[#f2d977] to-[#fbefbb]",
+  "from-[#202e56] via-[#54719c] to-[#c0cad8]",
+  "from-[#6c2b1f] via-[#b4593e] to-[#e9b79b]",
+  "from-[#1d3b53] via-[#3f7ea6] to-[#bcdff0]",
+  "from-[#4a1942] via-[#8c3f7c] to-[#d9a9d0]",
 ];
 
 const whyWorkWithMe = [
@@ -138,7 +202,15 @@ function ArrowBadge() {
   );
 }
 
-function ProjectArtwork({ mark, color }: { mark: string; color: string }) {
+function RoleArtwork({ company, color }: { company: string; color: string }) {
+  const initials = company
+    .split(/[\s&.]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+
   return (
     <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br ${color}`}>
       <div aria-hidden="true" className="absolute left-[12%] top-[15%] h-[70%] w-[34%] rotate-[-8deg] rounded-[20px] border border-white/60 bg-white/30 shadow-xl backdrop-blur-sm" />
@@ -148,27 +220,28 @@ function ProjectArtwork({ mark, color }: { mark: string; color: string }) {
         <span className="absolute left-[12%] top-[42%] h-[4px] w-[52%] rounded-full bg-black/10" />
         <span className="absolute bottom-[14%] left-[12%] right-[12%] h-[24%] rounded-lg bg-white/45" />
       </div>
-      <span className="relative z-10 font-display text-4xl font-medium tracking-tight text-white drop-shadow sm:text-5xl">{mark}</span>
+      <span className="relative z-10 font-display text-4xl font-medium tracking-tight text-white drop-shadow sm:text-5xl">{initials}</span>
     </div>
   );
 }
 
-function ProjectWebsitePreview({ project, index, parallax }: { project: (typeof projects)[number]; index: number; parallax: MotionValue<number> }) {
+function RoleDetailCard({ role, index, parallax }: { role: (typeof experience)[number]; index: number; parallax: MotionValue<number> }) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#1e3542] text-white">
-      <m.img src={project.image} alt={`${project.name} project preview`} style={{ y: parallax, scale: 1.06 }} className="absolute inset-0 h-full w-full object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#08232f]/85 via-[#08232f]/45 to-[#08232f]/10" />
+    <div className="relative h-full w-full overflow-hidden bg-[#1e1304] text-white">
+      <m.div style={{ y: parallax, scale: 1.06 }} className="absolute inset-0">
+        <RoleArtwork company={role.company} color={ROLE_COLORS[index % ROLE_COLORS.length]} />
+      </m.div>
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between border-b border-white/20 px-4 py-3 text-[8px] font-semibold sm:px-6 sm:py-4 sm:text-[10px] md:px-8">
-        <span>{project.name}</span>
-        <div className="hidden items-center gap-4 font-normal uppercase tracking-wide text-white/80 sm:flex"><span>Solutions</span><span>Platform</span><span>Case studies</span><span>About</span></div>
-        <span className="rounded-full border border-white/50 px-3 py-1.5 uppercase tracking-wide">Explore</span>
+        <span>{role.company}</span>
+        <span className="rounded-full border border-white/50 px-3 py-1.5 uppercase tracking-wide">{role.period}</span>
       </div>
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-5 sm:px-8 md:px-10">
-        <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.2em] text-white/75 sm:text-xs">Selected project · 0{index + 1}</p>
-        <h3 className="max-w-[19ch] text-[clamp(1.25rem,3.2vw,3.5rem)] font-semibold uppercase leading-[1.12] tracking-[0.025em]">{project.headline}</h3>
-        <p className="mt-4 max-w-lg text-xs leading-relaxed text-white/80 sm:text-sm md:text-base">{project.description}</p>
+      <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-8 sm:pb-8 md:px-10 md:pb-10">
+        <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.2em] text-white/75 sm:text-xs">Role · 0{index + 1}</p>
+        <h3 className="max-w-[19ch] font-display text-xl font-semibold uppercase leading-[1.12] tracking-[0.02em] sm:text-3xl md:text-4xl">{role.title}</h3>
+        <p className="mt-2 text-xs uppercase tracking-wide text-white/80 sm:text-sm">{role.location} / {role.period}</p>
+        <p className="mt-4 max-w-lg text-xs leading-relaxed text-white/85 sm:text-sm md:text-base">{role.description}</p>
       </div>
-      <div className="absolute inset-x-0 bottom-0 flex justify-between border-t border-white/20 px-4 py-2 text-[7px] uppercase tracking-[0.15em] text-white/75 sm:px-6 sm:text-[9px] md:px-8"><span>Harshad Nimble · Visual design</span><span>{project.name} / 2025</span></div>
     </div>
   );
 }
@@ -180,32 +253,35 @@ function SelectedWork() {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const previewParallax = useTransform(scrollYProgress, [0, 1], [-18, 18]);
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const next = Math.min(projects.length - 1, Math.floor(progress * projects.length));
-    setActive((current) => current === next ? current : next);
+    const next = Math.min(experience.length - 1, Math.floor(progress * experience.length));
+    setActive((current) => (current === next ? current : next));
   });
 
   return (
     <section ref={sectionRef} id="selected-work" className="relative h-[400svh] w-full bg-gradient-to-r from-[#F16B0D] to-[#E61416]">
-      <div className="sticky top-0 flex h-[100svh] min-h-[640px] items-center overflow-hidden bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-[4vw] py-6 text-white">
-        <div className="mx-auto grid w-full max-w-[1800px] grid-cols-[0.8fr_1.2fr] items-center gap-[4vw] md:grid-cols-[0.36fr_1fr]">
-          <ul className="relative flex flex-col gap-7 border-l border-white/40 pl-6 sm:gap-10 sm:pl-8 md:gap-12">
-            {projects.map((project, index) => (
-              <li
-                key={project.name}
-                onMouseEnter={() => setActive(index)}
-                aria-current={active === index ? "step" : undefined}
-                className={`relative cursor-default transition-opacity duration-300 ${active === index ? "opacity-100" : "opacity-70"}`}
-              >
-                <span
-                  className={`absolute -left-[calc(1.5rem+5px)] top-2 h-3 w-3 rounded-full border border-white transition-colors duration-300 sm:-left-[calc(2rem+5px)] ${
-                    active === index ? "bg-white" : "bg-transparent"
-                  }`}
-                />
-                <h3 className="font-display text-lg font-normal sm:text-2xl md:text-[1.75rem]">{project.name}</h3>
-                <p className="mt-1 text-xs text-white/85 sm:text-base md:text-lg">{project.type}</p>
-              </li>
-            ))}
-          </ul>
+      <div className="sticky top-0 flex h-[100svh] min-h-[640px] items-center overflow-hidden bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-6 py-6 text-white sm:px-10">
+        <div className="mx-auto grid w-full max-w-[1600px] grid-cols-[0.8fr_1.2fr] items-center gap-[4vw] md:grid-cols-[0.36fr_1fr]">
+          <div>
+            <h2 className="mb-8 font-display text-2xl font-semibold uppercase tracking-wide sm:mb-10 sm:text-3xl">Experience</h2>
+            <ul className="relative flex flex-col gap-6 border-l border-white/40 pl-6 sm:gap-8 sm:pl-8 md:gap-9">
+              {experience.map((role, index) => (
+                <li
+                  key={`${role.company}-${index}`}
+                  onMouseEnter={() => setActive(index)}
+                  aria-current={active === index ? "step" : undefined}
+                  className={`relative cursor-default transition-opacity duration-300 ${active === index ? "opacity-100" : "opacity-60"}`}
+                >
+                  <span
+                    className={`absolute -left-[calc(1.5rem+5px)] top-2 h-3 w-3 rounded-full border border-white transition-colors duration-300 sm:-left-[calc(2rem+5px)] ${
+                      active === index ? "bg-white" : "bg-transparent"
+                    }`}
+                  />
+                  <h3 className="font-display text-base font-normal sm:text-xl md:text-[1.4rem]">{role.company}</h3>
+                  <p className="mt-1 text-xs text-white/85 sm:text-sm md:text-base">{role.title}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div aria-live="polite" className="relative h-[72svh] min-h-[420px] overflow-hidden rounded-xl shadow-2xl sm:rounded-2xl md:h-[88svh]">
             <AnimatePresence mode="wait">
@@ -217,7 +293,7 @@ function SelectedWork() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6, ease: EASE }}
               >
-                <ProjectWebsitePreview project={projects[active]} index={active} parallax={previewParallax} />
+                <RoleDetailCard role={experience[active]} index={active} parallax={previewParallax} />
               </m.div>
             </AnimatePresence>
           </div>
@@ -234,7 +310,7 @@ function WhyWorkWithMe() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-r from-[#F16B0D] to-[#E61416] [mask-image:linear-gradient(to_bottom,#000_0%,transparent_100%)] md:h-64"
       />
-      <div className="relative mx-auto max-w-[1800px] pt-56 md:pt-72">
+      <div className="relative mx-auto max-w-[1600px] pt-56 md:pt-72">
         <Reveal className="text-center">
           <h2 className="whitespace-nowrap font-normal leading-[1.05] text-3xl sm:text-5xl md:text-[clamp(4rem,5.8vw,7rem)]">Why Work With Me?</h2>
           <p className="mt-8 text-base text-white/90 sm:text-lg md:text-2xl">Fast-track your Digital Projects</p>
@@ -252,7 +328,14 @@ function WhyWorkWithMe() {
             );
           })}
         </div>
+
       </div>
+
+      <PortfolioGallery
+        title="Explore the Full Portfolio"
+        archiveButton={{ text: "View Portfolio", href: "/portfolio" }}
+        className="min-h-0 px-0 py-16"
+      />
     </section>
   );
 }
@@ -265,7 +348,7 @@ function Services() {
   return (
     <section ref={sectionRef} id="services" className="relative h-[260vh] bg-[#070707] text-white">
       <div className="px-6 pt-[9vw] sm:px-10 md:pt-[9vw]">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1800px]">
           <Reveal>
             <h2 className="max-w-5xl text-[clamp(3.5rem,5.5vw,7rem)] font-normal leading-[1.05]">
               Design That Speaks<br />to Your Audience
@@ -312,33 +395,11 @@ function Services() {
 }
 
 function Awards() {
-  const [hoveredAward, setHoveredAward] = useState<number | null>(null);
-
   return (
     <section
       id="awards"
-      onMouseLeave={() => setHoveredAward(null)}
-      className="relative bg-[#070707] px-[4vw] py-24 text-white md:py-28"
+      className="relative bg-[#070707] px-6 py-24 text-white sm:px-10 md:py-28"
     >
-      <AnimatePresence>
-        {hoveredAward !== null && (
-          <m.div
-            key={hoveredAward}
-            aria-hidden="true"
-            className="pointer-events-none fixed right-[5vw] top-8 z-30 hidden h-[48vh] w-[40vw] max-w-[780px] overflow-hidden rounded-2xl border border-white/15 bg-[#161616] shadow-2xl md:block"
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: EASE }}
-          >
-            <m.img
-              src={projects[hoveredAward % projects.length].image}
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </m.div>
-        )}
-      </AnimatePresence>
       <div className="mx-auto max-w-[1800px]">
         <Reveal>
           <h2 className="max-w-5xl text-[clamp(3.5rem,5.5vw,7rem)] font-normal leading-[1.05]">
@@ -348,7 +409,7 @@ function Awards() {
 
         <div className="mt-20 md:mt-24">
           {certifications.map((item, index) => (
-            <div key={item.name} onMouseEnter={() => setHoveredAward(index)}>
+            <div key={item.name}>
               <Reveal delay={index * 0.05} className="py-8">
                 <h3 className="font-display text-2xl font-normal sm:text-3xl">{item.name}</h3>
                 <p className="mt-4 text-base tracking-wide text-white/30 sm:text-xl">{item.issuer}</p>
@@ -504,8 +565,8 @@ function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="bg-[#070707] px-[6vw] py-20 text-white md:py-24">
-      <div className="mx-auto max-w-[1536px]">
+    <section id="faq" className="bg-[#070707] px-6 py-20 text-white sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[1800px]">
         <Reveal>
           <h2 className="text-center text-[clamp(3rem,5.5vw,7rem)] font-normal leading-[1.08]">Frequently Asked Questions</h2>
         </Reveal>
@@ -585,7 +646,7 @@ function ContactFooter() {
                   Ready to Bring Your Vision to Life?
                 </p>
                 <a
-                  href="mailto:a_crea36@gmail.com"
+                  href="mailto:harshadnimble@gmail.com"
                   className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-medium text-[#111111] transition-transform hover:scale-[1.03]"
                 >
                   Get in Touch <ArrowUpRight className="h-4 w-4" />
@@ -597,10 +658,10 @@ function ContactFooter() {
               <div>
                 <h6 className="text-xs font-semibold uppercase tracking-[0.22em] text-white/80">Reach out</h6>
                 <a
-                  href="mailto:a_crea36@gmail.com"
+                  href="mailto:harshadnimble@gmail.com"
                   className="under-multi-parent mt-3 inline-block text-lg text-white"
                 >
-                  <span className="under-multi">a_crea36@gmail.com</span>
+                  <span className="under-multi">harshadnimble@gmail.com</span>
                 </a>
               </div>
               <ul className="flex gap-4">
@@ -641,7 +702,7 @@ export default function PortfolioTwoSections() {
         <Awards />
         {/* <TrustedBy /> */}
         {/* <Testimonials /> */}
-        <FAQ />
+        {/* <FAQ /> */}
         <ContactFooter />
       </div>
     </LazyMotion>
