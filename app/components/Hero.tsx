@@ -8,7 +8,7 @@ export default function Hero() {
     >
       <div className="absolute inset-x-0 bottom-0 top-[150px] md:inset-0">
         <Image
-          src="/banner.png"
+          src="/banner-harshad.png"
           alt="Harshad Nimble seated at his keyboard, with a plant behind him"
           fill
           priority
