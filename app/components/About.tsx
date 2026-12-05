@@ -3,7 +3,7 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative overflow-hidden bg-[#10110f] px-0 py-9 text-white md:py-10"
+      className="relative overflow-hidden px-0 py-9 text-white md:py-10"
     >
       <div
         aria-hidden="true"
@@ -18,14 +18,14 @@ export default function About() {
 
         <div className="flex-1 rounded-[21px] border border-white/20 bg-[#191919] px-5 py-7 md:px-[19px] md:py-8">
           <h2 id="about-heading" className="font-display text-[2.4rem] font-bold leading-tight md:text-[4.6rem]">
-            About Me
+            About <span className="text-[#C2F22E]">Me</span>
           </h2>
           <p className="mt-2 max-w-7xl text-sm leading-[1.35] text-white/95 md:text-[25px]">
             Saya Aprionawan Sakti atau biasa dikenal sebagai Haesak, seorang desainer grafis dengan pengalaman sekitar 6 tahun. Saya berpengalaman mengerjakan berbagai proyek seperti flyer, logo, undangan pernikahan, dan desain media sosial. Selain itu, saya juga mengerjakan video editing menggunakan CapCut untuk kebutuhan klien.
           </p>
 
           <h3 className="mt-4 font-display text-[2.4rem] font-bold leading-tight md:text-[3.6rem]">
-            Education
+            <span className="text-[#C2F22E]">Education</span>
           </h3>
           <div className="mt-2 space-y-1 text-[25px] leading-5 text-white/95">
             <p>ascdascasaasc</p>

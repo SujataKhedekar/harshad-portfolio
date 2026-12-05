@@ -11,7 +11,7 @@ const gallery = [...imageAssets, ...videoAssets];
 
 export default function ConnplexProjectPage() {
   return (
-    <main className="min-h-screen bg-[#111210] px-5 py-8 text-[#f6f6ef] sm:px-8 md:px-12 md:py-12">
+    <main className="min-h-screen bg-[rgba(17,18,16,0.15)] [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)] px-5 py-8 text-[#f6f6ef] sm:px-8 md:px-12 md:py-12">
       <div className="mx-auto max-w-7xl">
         <a href="/portfolio" className="inline-flex min-h-11 items-center text-sm font-medium text-white/70 transition-colors hover:text-white">
           <span aria-hidden="true" className="mr-2">←</span>Back to portfolio

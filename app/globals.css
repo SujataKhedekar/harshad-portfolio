@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --lime: #cdfb3f;
+  --lime: #C2F22E;
   --lime-dim: #b8e632;
   --ink: #111210;
   --ink-soft: #2a2b27;
@@ -19,8 +19,8 @@
   --color-paper: var(--paper);
   --color-mist: var(--mist);
   --color-muted: var(--muted);
-  --font-display: var(--font-space-grotesk);
-  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+  --font-sans: var(--font-poppins);
 }
 
 * {
@@ -32,7 +32,7 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background:black;
   color: var(--ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }

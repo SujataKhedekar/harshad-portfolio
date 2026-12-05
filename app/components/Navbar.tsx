@@ -2,49 +2,80 @@
 import { useState } from "react";
 import { profile } from "../lib/profile";
 
-const navLinks = [
+const leftLinks: { label: string; href: string; active?: boolean }[] = [
+  { label: "Home", href: "#home", active: true },
   { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Connect", href: "#connect" },
+  { label: "Service", href: "#service" },
 ];
 
-export default function Navbar() {
+const rightLinks: { label: string; href: string; active?: boolean }[] = [
+  { label: "Resume", href: "#resume" },
+  { label: "Project", href: "#project" },
+  { label: "Contact", href: "#connect" },
+];
+
+const allLinks = [...leftLinks, ...rightLinks];
+
+export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const getHref = (href: string) => (href.startsWith("#") ? `${baseHref}${href}` : href);
 
   return (
-    <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-ink/10">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#home" className="font-display text-xl font-bold tracking-tight">
-          {profile.initials}
-          <span className="text-lime-dim">.</span>
+    <header className="sticky top-4 z-50 px-4">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-white/10 bg-[#0d0e0b]/95 py-2.5 pl-2 pr-3 text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:pl-3 sm:pr-5">
+        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
+          {leftLinks.map((link) =>
+            link.active ? (
+              <a
+                key={link.label}
+                href={getHref(link.href)}
+                aria-current="page"
+                className="rounded-full bg-lime px-5 py-2 text-base font-semibold text-ink transition-colors hover:bg-lime-dim"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <a
+                key={link.label}
+                href={getHref(link.href)}
+                className="px-3 py-2 text-base font-medium text-white/70 transition-colors hover:text-white"
+              >
+                {link.label}
+              </a>
+            )
+          )}
+        </nav>
+
+        <a href={getHref("#home")} className="flex shrink-0 items-center gap-2">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-ink">
+            <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 16 L12 7 L18 16" />
+            </svg>
+          </span>
+          <span className="font-display whitespace-nowrap text-base font-bold tracking-tight sm:text-lg">
+            {profile.name}
+          </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
+        <nav aria-label="Secondary" className="hidden items-center gap-2 md:flex">
+          {rightLinks.map((link) => (
             <a
               key={link.label}
-              href={link.href}
-              className="text-sm font-medium text-ink-soft hover:text-ink transition-colors"
+              href={getHref(link.href)}
+              className="px-3 py-2 text-base font-medium text-white/70 transition-colors hover:text-white"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <a
-          href="#connect"
-          className="hidden md:inline-flex items-center gap-2 bg-ink text-lime px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-ink-soft transition-colors"
-        >
-          Let&apos;s talk
-        </a>
-
         <button
-          className="md:hidden text-ink"
+          className="text-white md:hidden"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {menuOpen ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             ) : (
@@ -55,24 +86,21 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden bg-paper border-t border-ink/10 px-6 py-4 flex flex-col gap-4">
-          {navLinks.map((link) => (
+        <div className="mx-auto mt-2 flex max-w-5xl flex-col gap-1 rounded-3xl border border-white/10 bg-[#0d0e0b]/95 p-4 text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm md:hidden">
+          {allLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="text-sm font-medium text-ink-soft"
+              className={
+                link.active
+                  ? "rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink"
+                  : "px-4 py-2 text-sm font-medium text-white/70"
+              }
             >
               {link.label}
             </a>
           ))}
-          <a
-            href="#connect"
-            onClick={() => setMenuOpen(false)}
-            className="bg-ink text-lime px-5 py-2.5 rounded-full text-center text-sm font-semibold"
-          >
-            Let&apos;s talk
-          </a>
         </div>
       )}
     </header>

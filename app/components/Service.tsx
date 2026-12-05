@@ -62,7 +62,7 @@ export default function Service() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-14">
           <p className="text-[#c8ff00] font-semibold text-sm uppercase tracking-widest mb-2">What I Do</p>
-          <h2 className="text-4xl font-black text-white mb-4">My Services</h2>
+          <h2 className="text-4xl font-black text-white mb-4">My <span className="text-[#C2F22E]">Services</span></h2>
           <p className="text-gray-500 max-w-xl mx-auto text-sm">
             I provide end-to-end design solutions that bring ideas to life through beautiful and functional digital experiences.
           </p>

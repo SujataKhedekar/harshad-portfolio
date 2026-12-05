@@ -51,7 +51,7 @@ export default function Testimonials() {
       <div className="relative mx-auto max-w-6xl px-6">
         <header className="mx-auto max-w-xl text-center">
           <h2 className="font-display text-2xl font-semibold leading-[1.15] tracking-tight sm:text-3xl">
-            Testimonials That<br />Speak to <span className="text-[#ff8146]">My Results</span>
+            Testimonials That<br />Speak to <span className="text-[#C2F22E]">My Results</span>
           </h2>
           <p className="mx-auto mt-2 max-w-[430px] text-[11px] leading-relaxed text-white/80 sm:text-xs">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed congue interdum ligula a dignissim. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lobortis orci elementum egestas lobortis.

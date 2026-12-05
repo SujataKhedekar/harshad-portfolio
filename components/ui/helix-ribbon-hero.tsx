@@ -49,6 +49,8 @@ export interface HelixRibbonHeroProps {
   /** Type colour. */
   foreground?: string
   autoPlay?: boolean
+  /** Hide the built-in navigation when the page renders a shared site navbar. */
+  showNav?: boolean
   /** Google Fonts stylesheet, or null to bring your own Anton and Inter Tight. */
   fontHref?: string | null
   /** Overrides the body/UI font (default Inter Tight). */
@@ -163,7 +165,7 @@ const CSS = [
   ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}",
   ".hrh-links span{opacity:.75}",
   ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}",
-  ".hrh-bio{margin:0;max-width:24em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.22;letter-spacing:-0.01em}",
+  ".hrh-bio{margin:0;max-width:24em;font-size:clamp(17px,1.3vw,22px);font-weight:400;line-height:1.22;letter-spacing:-0.01em}",
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
@@ -203,6 +205,7 @@ export default function HelixRibbonHero({
   background = "#f2140c",
   foreground = "#f7f3ee",
   autoPlay = false,
+  showNav = true,
   fontHref = FONT_HREF,
   fontSans,
   fontDisplay,
@@ -656,7 +659,7 @@ export default function HelixRibbonHero({
           <span className="hrh-hint hrh-fade">{scrollHint}</span>
         </div>
 
-        <nav className="hrh-nav hrh-fade" aria-label="Main">
+        <nav className="hrh-nav hrh-fade" aria-label="Main" style={{ visibility: showNav ? "visible" : "hidden" }}>
           <a href="#">{brand}</a>
           <div className="hrh-links">
             {links.map((l, i) => (

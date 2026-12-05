@@ -65,7 +65,7 @@ export default function Project() {
           <div>
             <p className="text-[#c8ff00] font-semibold text-sm uppercase tracking-widest mb-2">My Work</p>
             <h2 className="text-4xl font-black text-white leading-tight">
-              Lets have a look at<br />my Portfolio
+              Lets have a look at<br />my <span className="text-[#C2F22E]">Portfolio</span>
             </h2>
           </div>
           <a

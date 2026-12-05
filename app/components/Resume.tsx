@@ -29,7 +29,7 @@ export default function Resume() {
         {/* Header */}
         <div className="text-center mb-14">
           <p className="text-[#c8ff00] font-semibold text-sm uppercase tracking-widest mb-2">Career Path</p>
-          <h2 className="text-4xl font-black text-white mb-4">My Work Experience</h2>
+          <h2 className="text-4xl font-black text-white mb-4">My <span className="text-[#C2F22E]">Work Experience</span></h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

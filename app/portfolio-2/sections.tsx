@@ -14,7 +14,8 @@ import {
   useTransform,
 } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Rocket, Sparkles, Zap } from "lucide-react";
-import { PortfolioGallery } from "@/components/ui/portfolio-gallery";
+import { FanGallery, type FanCard } from "@/components/ui/fan-gallery";
+import LogoCloudSwap from "@/components/ui/logo-clouds";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const GRADIENT = "from-[#F16B0D] to-[#E61416]";
@@ -92,6 +93,16 @@ const whyWorkWithMe = [
   { icon: Rocket, title: "Rapid Project Delivery", detail: "Clear scoping and a focused process get new work moving fast, from first sketch to final files." },
   { icon: Sparkles, title: "Precision & Aesthetics", detail: "Meticulous design craftsmanship with full control over layouts, typography, and every interactive detail." },
   { icon: Zap, title: "Future-Proofed Designs", detail: "An approach that stays current with the latest tools and trends in interactive design and user experience." },
+];
+
+const fanCards: FanCard[] = [
+  { src: "/projects/acelabs/radiant-ritual.jpg", label: "Acelabs", tags: ["Beauty", "Campaign"] },
+  { src: "/projects/autohangar/gallery/media-01.jpg", label: "AutoHangar", tags: ["Automotive", "Digital"] },
+  { src: "/projects/bharat-vedica/gallery/image-02.jpg", label: "Bharat Vedica", tags: ["Food", "Branding"] },
+  { src: "/projects/bharti-jewellers/gallery/image-02.jpg", label: "Bharti Jewellers", tags: ["Jewellery", "Campaign"] },
+  { src: "/projects/olivia/gallery/image-01.jpg", label: "Olivia", tags: ["Beauty", "Social"] },
+  { src: "/projects/viopatch/gallery/image-09.jpg", label: "Viopatch", tags: ["Healthcare", "Campaign"] },
+  { src: "/projects/7-aces/gallery/image-01.jpg", label: "7 Aces", tags: ["Sports", "Branding"] },
 ];
 
 const services = [
@@ -227,7 +238,7 @@ function RoleArtwork({ company, color }: { company: string; color: string }) {
 
 function RoleDetailCard({ role, index, parallax }: { role: (typeof experience)[number]; index: number; parallax: MotionValue<number> }) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#1e1304] text-white">
+    <div className="relative h-full w-full overflow-hidden bg-[#C2F22E] text-white">
       <m.div style={{ y: parallax, scale: 1.06 }} className="absolute inset-0">
         <RoleArtwork company={role.company} color={ROLE_COLORS[index % ROLE_COLORS.length]} />
       </m.div>
@@ -258,11 +269,17 @@ function SelectedWork() {
   });
 
   return (
-    <section ref={sectionRef} id="selected-work" className="relative h-[400svh] w-full bg-gradient-to-r from-[#F16B0D] to-[#E61416]">
-      <div className="sticky top-0 flex h-[100svh] min-h-[640px] items-center overflow-hidden bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-6 py-6 text-white sm:px-10">
+    <section ref={sectionRef} id="selected-work" className="relative h-[400svh] w-full">
+      <div className="sticky top-0 flex h-[100svh] min-h-[640px] items-center overflow-hidden px-6 py-6 text-white sm:px-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-black/12 [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
+        />
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-[0.8fr_1.2fr] items-center gap-[4vw] md:grid-cols-[0.36fr_1fr]">
           <div>
-            <h2 className="mb-8 font-display text-2xl font-semibold uppercase tracking-wide sm:mb-10 sm:text-3xl">Experience</h2>
+            <h2 className="mb-8 font-display text-4xl font-bold tracking-tight sm:mb-10 sm:text-5xl">
+              My <span className="text-[#C2F22E]">Work Experience</span>
+            </h2>
             <ul className="relative flex flex-col gap-6 border-l border-white/40 pl-6 sm:gap-8 sm:pl-8 md:gap-9">
               {experience.map((role, index) => (
                 <li
@@ -276,7 +293,9 @@ function SelectedWork() {
                       active === index ? "bg-white" : "bg-transparent"
                     }`}
                   />
-                  <h3 className="font-display text-base font-normal sm:text-xl md:text-[1.4rem]">{role.company}</h3>
+                  <h3 className={`font-display leading-tight transition-[font-size,font-weight] duration-300 ${active === index ? "text-[38px] font-bold" : "text-base font-normal sm:text-xl md:text-[1.4rem]"}`}>
+                    {role.company}
+                  </h3>
                   <p className="mt-1 text-xs text-white/85 sm:text-sm md:text-base">{role.title}</p>
                 </li>
               ))}
@@ -305,14 +324,16 @@ function SelectedWork() {
 
 function WhyWorkWithMe() {
   return (
-    <section id="work-with-me" className="relative isolate min-h-screen overflow-hidden bg-[#070707] px-6 pb-16 text-white sm:px-10 md:pb-20">
+    <section id="work-with-me" className="relative isolate min-h-screen overflow-hidden px-6 pb-16 text-white sm:px-10 md:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-r from-[#F16B0D] to-[#E61416] [mask-image:linear-gradient(to_bottom,#000_0%,transparent_100%)] md:h-64"
+        className="pointer-events-none absolute inset-0 -z-10 bg-black/12 [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
       />
-      <div className="relative mx-auto max-w-[1600px] pt-56 md:pt-72">
+      <div className="relative mx-auto max-w-[1600px] pt-28 md:pt-40">
         <Reveal className="text-center">
-          <h2 className="whitespace-nowrap font-normal leading-[1.05] text-3xl sm:text-5xl md:text-[clamp(4rem,5.8vw,7rem)]">Why Work With Me?</h2>
+          <h2 className="whitespace-nowrap font-bold leading-[1.05] text-3xl sm:text-5xl md:text-[clamp(4rem,5.8vw,7rem)]">
+            Why <span className="text-[#C2F22E]">Work With Me?</span>
+          </h2>
           <p className="mt-8 text-base text-white/90 sm:text-lg md:text-2xl">Fast-track your Digital Projects</p>
         </Reveal>
 
@@ -331,11 +352,12 @@ function WhyWorkWithMe() {
 
       </div>
 
-      <PortfolioGallery
-        title="Explore the Full Portfolio"
-        archiveButton={{ text: "View Portfolio", href: "/portfolio" }}
-        className="min-h-0 px-0 py-16"
+      <FanGallery
+        title={<>Selected <span className="text-[#C2F22E]">Projects</span></>}
+        cards={fanCards}
+        className="relative z-10 min-h-0 px-0 py-16"
       />
+      <LogoCloudSwap className="relative z-10 px-0 pb-0 pt-4" />
     </section>
   );
 }
@@ -346,12 +368,16 @@ function Services() {
   const x = useTransform(scrollYProgress, [0, 1], ["80vw", "-90%"]);
 
   return (
-    <section ref={sectionRef} id="services" className="relative h-[260vh] bg-[#070707] text-white">
+    <section ref={sectionRef} id="services" className="relative h-[260vh] text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
+      />
       <div className="px-6 pt-[9vw] sm:px-10 md:pt-[9vw]">
         <div className="mx-auto max-w-[1800px]">
           <Reveal>
-            <h2 className="max-w-5xl text-[clamp(3.5rem,5.5vw,7rem)] font-normal leading-[1.05]">
-              Design That Speaks<br />to Your Audience
+            <h2 className="max-w-5xl text-[clamp(3.5rem,5.5vw,7rem)] font-bold leading-[1.05]">
+              Design That Speaks<br /><span className="text-[#C2F22E]">to Your Audience</span>
             </h2>
             <p className="mt-8 max-w-3xl text-[4.5vw] leading-relaxed text-white/60 sm:text-[2.5vw] md:text-[1.25vw]">
               My practice is focused on solving real-world digital challenges with thoughtful design thinking —
@@ -370,7 +396,7 @@ function Services() {
                 href="#"
                 className="group relative flex h-[60vh] min-h-[26rem] w-[82vw] max-w-[33rem] shrink-0 flex-col justify-between overflow-hidden rounded-[1rem] border border-white/20 bg-[#161616] p-7 sm:w-[60vw] sm:p-8 md:w-[42vw] md:p-9 xl:w-[27vw] xl:p-10"
               >
-                <div className={`radial-mask-bg-fill absolute inset-0 bg-gradient-to-r ${GRADIENT}`} />
+                <div className="radial-mask-bg-fill absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]" />
                 <div className="relative flex justify-end">
                   <ArrowBadge />
                 </div>
@@ -398,12 +424,13 @@ function Awards() {
   return (
     <section
       id="awards"
-      className="relative bg-[#070707] px-6 py-24 text-white sm:px-10 md:py-28"
+      className="relative px-6 py-24 text-white sm:px-10 md:py-28"
     >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-black/12" />
       <div className="mx-auto max-w-[1800px]">
         <Reveal>
-          <h2 className="max-w-5xl text-[clamp(3.5rem,5.5vw,7rem)] font-normal leading-[1.05]">
-            Awards and Industry<br />Recognition
+          <h2 className="max-w-5xl text-[clamp(3.5rem,5.5vw,7rem)] font-bold leading-[1.05]">
+            Awards and Industry<br /><span className="text-[#C2F22E]">Recognition</span>
           </h2>
         </Reveal>
 
@@ -460,11 +487,12 @@ function TrustedBy() {
   const gridFilter = useMotionTemplate`blur(${gridBlur}px)`;
 
   return (
-    <section ref={sectionRef} id="clients" className="relative h-[180vh] bg-[#070707] text-center text-white">
+    <section ref={sectionRef} id="clients" className="relative h-[180vh] text-center text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-black/12" />
       <div className="sticky top-0 flex h-screen w-full items-center justify-center">
         <m.div style={{ opacity: headingOpacity }} className="relative z-20 w-3/5 max-lg:w-4/5">
-          <h3 className="text-[8vw] leading-[1.15] text-white sm:text-[5.5vw] md:text-[4vw]">
-            Trusted by Founders and Creatives, Built for Ambitious Brands.
+          <h3 className="text-[8vw] font-bold leading-[1.15] text-white sm:text-[5.5vw] md:text-[4vw]">
+            Trusted by Founders and Creatives, <span className="text-[#C2F22E]">Built for Ambitious Brands.</span>
           </h3>
         </m.div>
       </div>
@@ -486,11 +514,12 @@ function Testimonials() {
   const initials = (name: string) => name.split(" ").map((word) => word[0]).join("");
 
   return (
-    <section id="testimonials" className="bg-[#070707] px-6 py-24 text-white sm:px-10 md:py-32">
+    <section id="testimonials" className="relative px-6 py-24 text-white sm:px-10 md:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-black/12" />
       <div className="mx-auto max-w-4xl">
         <Reveal>
-          <h2 className="text-center text-[9vw] font-normal leading-tight sm:text-[5.2vw] md:text-[4vw]">
-            Don&apos;t Take It from Me, Take It from My Clients
+          <h2 className="text-center text-[9vw] font-bold leading-tight sm:text-[5.2vw] md:text-[4vw]">
+            Don&apos;t Take It from Me, <span className="text-[#C2F22E]">Take It from My Clients</span>
           </h2>
         </Reveal>
 
@@ -565,10 +594,13 @@ function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="bg-[#070707] px-6 py-20 text-white sm:px-10 md:py-24">
+    <section id="faq" className="relative px-6 py-20 text-white sm:px-10 md:py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-black/12" />
       <div className="mx-auto max-w-[1800px]">
         <Reveal>
-          <h2 className="text-center text-[clamp(3rem,5.5vw,7rem)] font-normal leading-[1.08]">Frequently Asked Questions</h2>
+          <h2 className="text-center text-[clamp(3rem,5.5vw,7rem)] font-bold leading-[1.08]">
+            Frequently Asked <span className="text-[#C2F22E]">Questions</span>
+          </h2>
         </Reveal>
 
         <div className="mt-28 md:mt-40">
@@ -631,10 +663,11 @@ function ContactFooter() {
   }, []);
 
   return (
-    <footer id="portfolio-contact" className="relative overflow-hidden bg-[#070707] px-6 pb-16 pt-24 text-white sm:px-10 md:pt-32">
+    <footer id="portfolio-contact" className="relative overflow-hidden px-6 pb-16 pt-24 text-white sm:px-10 md:pt-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-black/12" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(241,107,13,0.25),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
       />
       <div className="relative mx-auto max-w-5xl">
         <Reveal>
@@ -695,7 +728,7 @@ function ContactFooter() {
 export default function PortfolioTwoSections() {
   return (
     <LazyMotion features={domAnimation}>
-      <div className="bg-[#070707] text-white">
+      <div className="text-white">
         <SelectedWork />
         <WhyWorkWithMe />
         <Services />

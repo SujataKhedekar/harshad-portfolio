@@ -75,7 +75,7 @@ export default function Blog() {
     <section id="blog" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_20%,#1b2116_0%,#090a08_55%,#050605_100%)] px-6 py-14 text-white sm:px-8 md:py-16">
       <div className="mx-auto max-w-6xl">
         <header className="mb-8 flex items-center justify-between gap-4">
-          <h2 className="font-display text-2xl font-bold leading-tight text-[#cbd5e1] sm:text-3xl">From my<br />blog post</h2>
+          <h2 className="font-display text-2xl font-bold leading-tight text-white sm:text-3xl">From my<br /><span className="text-[#C2F22E]">blog post</span></h2>
           <a href={profile.behance} target="_blank" rel="noreferrer" className="shrink-0 rounded-full bg-[#ff8138] px-6 py-3 text-xs font-bold text-white transition-colors hover:bg-[#ff9a60] sm:text-sm">See All</a>
         </header>
 

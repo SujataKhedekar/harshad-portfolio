@@ -1,4 +1,5 @@
 import HelixRibbonHero, { type HelixProject } from "@/components/ui/helix-ribbon-hero";
+import Navbar from "../components/Navbar";
 import { Poppins } from "next/font/google";
 
 const poppins = Poppins({
@@ -82,30 +83,34 @@ const projects: HelixProject[] = [
 
 export default function PortfolioPage() {
   return (
-    <main className={`w-full ${poppins.variable} font-[family-name:var(--font-poppins)]`}>
-      <HelixRibbonHero
-        greeting="Selected"
-        name="Work"
-        portrait="/harshad.png"
-        portraitAlt="Harshad Nimble, visual designer"
-        projects={projects}
-        brand="Harshad Nimble"
-        links={[
-          { label: "Home", href: "/" },
-          { label: "Work", href: "/#work" },
-          { label: "About", href: "/#about" },
-          { label: "Contact", href: "/#connect" },
-        ]}
-        cta={{ label: "Let’s talk", href: "/#connect" }}
-        count="( 14 selected projects )"
-        bio="Brand and campaign work across beauty, automotive, food, sport, healthcare, entertainment, and jewellery."
-        scrollHint="Scroll to explore"
-        background="#111210"
-        foreground="#f6f6ef"
-        fontHref={null}
-        fontSans="var(--font-poppins)"
-        fontDisplay="var(--font-poppins)"
-      />
-    </main>
+    <>
+      <Navbar baseHref="/portfolio-2" />
+      <main className={`w-full ${poppins.variable} font-[family-name:var(--font-poppins)]`}>
+        <HelixRibbonHero
+          greeting="Selected"
+          name="Work"
+          portrait="/harshad.png"
+          portraitAlt="Harshad Nimble, visual designer"
+          projects={projects}
+          brand="Harshad Nimble"
+          links={[
+            { label: "Home", href: "/" },
+            { label: "Work", href: "/#work" },
+            { label: "About", href: "/#about" },
+            { label: "Contact", href: "/#connect" },
+          ]}
+          cta={{ label: "Let’s talk", href: "/#connect" }}
+          count="( 14 selected projects )"
+          bio="Brand and campaign work across beauty, automotive, food, sport, healthcare, entertainment, and jewellery."
+          scrollHint="Scroll to explore"
+          background="radial-gradient(50% 50% at 50% 50%, rgba(194, 242, 46, 0.36) 0%, rgba(217, 217, 217, 0) 100%), rgba(17,18,16,0.15)"
+          foreground="#f6f6ef"
+          fontHref={null}
+          fontSans="var(--font-poppins)"
+          fontDisplay="var(--font-poppins)"
+          showNav={false}
+        />
+      </main>
+    </>
   );
 }
